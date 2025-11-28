@@ -1,0 +1,23 @@
+name = "result"
+main = "src/index.ts"
+compatibility_date = "2025-10-24"
+
+# D1 Database binding
+# Run: wrangler d1 create links-db
+# Then replace database_id with the ID from the output
+[[d1_databases]]
+binding = "DB"
+database_name = "links-db"
+database_id = "xxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# KV namespace binding
+# Run: wrangler kv:namespace create LINK_CACHE
+# Then replace id with the ID from the output
+[[kv_namespaces]]
+binding = "LINK_CACHE"
+id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# Environment variables
+[vars]
+BASE_URL = "https://tanency.workers.dev"
+ALLOWED_DOMAINS = "domain.com"

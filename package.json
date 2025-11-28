@@ -1,0 +1,29 @@
+{
+  "name": "link-shortener",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker URL Shortener with D1, KV, and Cache API",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "d1:create": "wrangler d1 create links-db",
+    "d1:execute": "wrangler d1 execute links-db --file=./src/db/schema.sql",
+    "d1:execute:local": "wrangler d1 execute links-db --local --file=./src/db/schema.sql",
+    "kv:create": "wrangler kv namespace create LINK_CACHE",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "url-shortener",
+    "d1",
+    "kv"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.43.0"
+  }
+}
